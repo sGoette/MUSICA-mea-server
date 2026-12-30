@@ -299,6 +299,19 @@ class WebTest(WebBase):
         self.assertEqual(service.renames, ["Kitchen"])
         self.assertEqual(len(FakeRendererService.instances), 1)
 
+    def test_renaming_renames_the_zeroconf_service(self):
+        started = []
+        self.app.announcer = types.SimpleNamespace(name="Wormhole", start=started.append)
+        self.call("PUT", "/api/renderer", {"name": "Kitchen"})
+        self.assertEqual(started, ["Kitchen"])
+
+    def test_server_id_survives_a_restart_and_a_rename(self):
+        server_id = self.app.server_id()
+        self.assertEqual(self.app.server_id(), server_id)
+        self.call("PUT", "/api/renderer", {"name": "Kitchen"})
+        reloaded = web.App(self.app.cfg, renderer_factory=FakeRendererService)
+        self.assertEqual(reloaded.server_id(), server_id)
+
     def test_saved_name_wins_over_env(self):
         self.app.cfg["RENDERER_NAME"] = "From env"
         self.assertEqual(self.app.renderer_name(), "From env")

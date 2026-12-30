@@ -124,6 +124,11 @@ Debian itself: `apt-get update && apt-get upgrade` now and then (as root).
   the folder (e.g. `tar czf records.tgz -C /var/lib/wormhole records`). Covers come from
   `COVER_SOURCES` (MusicBrainz, Apple's iTunes Search API); `wormhole records search ALBUM
   --artist A --source itunes` tries a source from the console.
+- **Zeroconf**: the web API is announced as `_musicamea._tcp` (`ZEROCONF_TYPE`) on `WEB_PORT`,
+  named like the renderer, so the iOS app finds the server without an address. TXT records:
+  `id` (made once, kept in `settings.json`, so the app knows its server after a rename or a new
+  address) and `api` (API version). Check on the server: `avahi-browse -rt _musicamea._tcp`; from
+  a Mac: `dns-sd -B _musicamea._tcp`.
 - Logs: `journalctl -u wormhole -f` · OwnTone: `/var/log/owntone.log`
 - Status: `systemctl status owntone wormhole` · `/opt/wormhole/bin/wormhole info`
 - "Wormhole" not visible in the turntable app, or no HomePods listed: check that the VM's NIC

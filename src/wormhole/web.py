@@ -10,6 +10,7 @@ import signal
 import sys
 import threading
 import time
+import uuid
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
@@ -23,6 +24,7 @@ from .owntone import OwnTone, OwnToneError, log_problems_since
 from .pipemeta import MetadataPipe
 from .records import Record, Records
 from .update import UpdateError, Updater
+from .zeroconf import Announcer
 
 log = logging.getLogger(__name__)
 
@@ -68,6 +70,7 @@ class App:
                                  if cfg.get("SETTINGS_FILE") else None)
         self.renderer = None  # renderer.RendererService, once start_renderer() ran
         self.renderer_factory = renderer_factory
+        self.announcer: Optional[Announcer] = None  # set by serve()
         self.pipe_name = config.path(cfg, "PCM_PIPE").name if cfg.get("PCM_PIPE") else "turntable"
         self.updater = Updater(remote=cfg.get("UPDATE_REMOTE", "origin"),
                                branch=cfg.get("UPDATE_BRANCH", "main"))
@@ -130,6 +133,17 @@ class App:
         """Name saved from the web UI, else RENDERER_NAME; empty = no renderer."""
         return self.settings.get("renderer_name") or self.cfg.get("RENDERER_NAME", "")
 
+    def server_id(self) -> str:
+        """Identifies this server to apps (zeroconf): made once, survives renames and updates."""
+        server_id = self.settings.get("server_id")
+        if not isinstance(server_id, str) or not server_id:
+            server_id = str(uuid.uuid4())
+            try:
+                self.settings.set("server_id", server_id)
+            except ValueError as exc:
+                log.warning("the server's id changes with every start: %s", exc)
+        return server_id
+
     def start_renderer(self, name: str) -> None:
         factory = self.renderer_factory
         if factory is None:
@@ -152,6 +166,8 @@ class App:
                 raise ValueError(f"Saved, but the renderer could not start: {exc}") from None
         elif self.renderer.renderer.name != name:
             self.renderer.rename(name)
+        if self.announcer is not None and self.announcer.name != name:
+            self.announcer.start(name)
         return dict(self.renderer.renderer.status(), ok=True)
 
     def state(self) -> dict:
@@ -537,6 +553,9 @@ def serve(cfg: Dict[str, str], port: int) -> int:
             app.start_renderer(app.renderer_name())
         except OSError as exc:
             raise SystemExit(f"cannot start UPnP renderer: {exc}") from None
+    if cfg.get("ZEROCONF_TYPE"):
+        app.announcer = Announcer(cfg["ZEROCONF_TYPE"], port, app.server_id())
+        app.announcer.start(app.renderer_name() or "wormhole")
     restart = threading.Event()
 
     def request_restart() -> None:
@@ -552,6 +571,8 @@ def serve(cfg: Dict[str, str], port: int) -> int:
     except KeyboardInterrupt:
         log.info("stopping")
     finally:
+        if app.announcer is not None:
+            app.announcer.stop()  # before a re-exec, which would leave the process behind
         if app.renderer is not None:
             app.renderer.stop()  # SSDP byebye, so control points drop us right away
         app.feed.stop()

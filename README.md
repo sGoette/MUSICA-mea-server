@@ -8,7 +8,7 @@ The plan lives in [.claude/STRATEGY.md](.claude/STRATEGY.md); test results go in
 
 | Path | Runs on | Purpose |
 |---|---|---|
-| `src/wormhole/` | Mac **and** server | Python package (stdlib only): renderer, feed, OwnTone client, web API, record library + cover sources, updates |
+| `src/wormhole/` | Mac **and** server | Python package (stdlib only): renderer, feed, OwnTone client, web API, record library + cover sources, updates, zeroconf announcement |
 | `ui/` | Mac | Web UI sources: React + TypeScript (Vite), icons in `ui/public/`; `make ui` builds them |
 | `src/wormhole/frontend/` | browser | The built web UI, committed: the server serves it as it is (no Node there) |
 | `bin/wormhole` | Mac **and** server | Launcher: sets `PYTHONPATH`, so no install step is needed |

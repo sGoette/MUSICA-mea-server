@@ -34,7 +34,7 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 say "Debian packages"
 apt-get update -qq
 DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
-    python3 ffmpeg git avahi-daemon ca-certificates curl
+    python3 ffmpeg git avahi-daemon avahi-utils ca-certificates curl
 
 say "OwnTone $OWNTONE_VERSION"
 if [ "$(dpkg-query -W -f='${Version}' owntone 2>/dev/null || true)" = "$OWNTONE_VERSION" ]; then
