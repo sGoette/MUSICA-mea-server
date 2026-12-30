@@ -2,8 +2,8 @@
 
 Part of the MUSICA mea iOS app (`git/records`). Everything a user sees says "MUSICA mea";
 `musicamea` is the technical name (package, command, service, user, paths, env files); the GitHub
-repository is `MUSICA-mea-server`. Until 2026-12 both were `wormhole`: that name remains only in
-the move of installed servers (see the table) and in the seed of the renderer's UDN.
+repository is `MUSICA-mea-server`. Until 2026-12 both were `wormhole`: that name
+remains only in the seed of the renderer's UDN (`renderer.udn_for`), where it must stay.
 
 Turntable → UPnP renderer → PCM pipe → OwnTone → HomePods, controlled from a web UI.
 Runs on the Mac for development and on a headless Debian 13 VM (TrueNAS CORE) as the server.
@@ -49,11 +49,9 @@ working on it. Test outcomes go in [../RESULTS.md](../RESULTS.md).
 | `ui/` | Mac | Web UI sources (React + TypeScript, Vite): `index.html`, `src/` (`main.tsx`, `App.tsx` with the tabs, `api.ts` (`call`, `get`), `types.ts` (API shapes), `hooks.ts` (polling, volume sliders), `app-context.ts` (`refresh`, `flash`), `style.css`, `components/` one per part: `Player`, `Speakers`, `Records`, `RecordDialogs`, `Settings`, `Software`, `controls`, `icons`), `public/` (copied as is: `manifest.webmanifest`, `favicon.ico`, `icons/` with the master `musicamea.svg` (the iOS app's icon) and the files rendered from them: favicons, Home Screen, renderer icons, `now-playing.jpg`), `fingerprint.ts`. `node_modules/` git-ignored. |
 | `src/musicamea/frontend/` | browser | The built UI (`make ui`), committed and served as it is: `index.html`, `assets/app.js`, `assets/app.css`, the files from `ui/public/`, `build.json` (source fingerprint). Never edit by hand. |
 | `bin/musicamea` | Mac + server | POSIX sh launcher; sets `PYTHONPATH`; config `$MUSICAMEA_ENV` → `/etc/musicamea/musicamea.env` → `config/local.env`. |
-| `bin/wormhole`, `src/wormhole/` | server | Old names, only hand over to `musicamea`: a server updated in the web UI runs through them until `install.sh` is re-run. Removal: `BACKLOG.md`. |
 | `config/local.env` | Mac | Mac settings. |
 | `config/owntone.conf.in` | both | OwnTone config template (HomePod User-Agent fix, pipe settings, local audio off). |
 | `server/install.sh` | server | Root, re-runnable: apt + OwnTone .deb (pinned), users, pipe, configs, systemd. |
-| `server/migrate-wormhole.sh` | server | Run by `install.sh`: one-time move of a server installed under the old name `wormhole` (user, data, env file, checkout, git remote). |
 | `server/musicamea.service` | server | systemd unit (`@REPO@` filled in by install.sh). |
 | `server/musicamea.env.example` | server | Settings; copied once to `/etc/musicamea/musicamea.env`. Same keys as `config/local.env`. |
 | `server/README.md` | — | VM setup guide, update steps, OwnTone notes. |

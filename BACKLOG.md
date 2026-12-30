@@ -31,15 +31,3 @@ new `server/update.sh` + `server/musicamea-update.path` / `.service`, tests.
 **Trade-offs:** a check takes 2–3 s instead of being instant (it goes through the helper).
 Rollout: after updating to the version that brings this, run `install.sh` by hand once more;
 from then on every update works from the web UI alone.
-
-## Remove the old name `wormhole`
-
-**Why:** `bin/wormhole` and `src/wormhole/` only keep a server running between the update in the
-web UI and the `install.sh` run that moves it to `musicamea`.
-
-**Agreed approach:** delete them once every server has been moved. A server that gets this
-update without having run `install.sh` before no longer starts.
-
-**Touches:** `bin/wormhole`, `src/wormhole/`, `server/migrate-wormhole.sh` and its call in
-`server/install.sh`, `tests/test_migrate.py`, the move section in `server/README.md`,
-`.claude/CLAUDE.md`.

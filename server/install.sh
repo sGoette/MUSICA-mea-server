@@ -5,11 +5,9 @@
 #
 # Safe to re-run (after updates that change server/ or config/owntone.conf.in). It:
 #   - installs Debian packages and OwnTone's official .deb (version + checksum pinned)
-#   - moves a server installed under the old name "wormhole" (migrate-wormhole.sh, once)
 #   - creates the system users `owntone` and `musicamea`, the data dirs, the PCM pipe (plus
 #     its .metadata pipe) and the record library folder (RECORDS_DIR, never emptied)
-#   - writes /etc/musicamea/musicamea.env once (your values stay; only the old default name
-#     "Wormhole" becomes "MUSICA mea")
+#   - writes /etc/musicamea/musicamea.env once (your values stay)
 #   - renders /etc/owntone.conf from config/owntone.conf.in (stock file kept as .dist)
 #   - installs and (re)starts the systemd services
 set -eu
@@ -53,11 +51,6 @@ else
     rm -f "$DEB"
 fi
 
-say "Move from the old name wormhole"
-"$REPO/server/migrate-wormhole.sh" "$REPO"
-[ -d "$REPO" ] || REPO=/opt/musicamea  # the checkout itself has moved
-echo "done (checkout: $REPO)"
-
 say "Users and directories"
 for user in owntone musicamea; do
     id -u "$user" >/dev/null 2>&1 || useradd --system --user-group --no-create-home \
@@ -85,12 +78,6 @@ if [ -f "$ENV_FILE" ]; then
             added="$added $key"
         fi
     done < "$REPO/server/musicamea.env.example"
-    # The app was called Wormhole until 2026-12: follow the rename where the old default is
-    # still set. A name chosen by the user stays.
-    if grep -qE '^(RENDERER_NAME|NOW_PLAYING_ARTIST)="?Wormhole"?$' "$ENV_FILE"; then
-        sed -i -E 's/^(RENDERER_NAME|NOW_PLAYING_ARTIST)="?Wormhole"?$/\1="MUSICA mea"/' "$ENV_FILE"
-        echo "old default name Wormhole changed to MUSICA mea"
-    fi
     echo "kept existing file${added:+; added:$added}"
 else
     install -m 0644 "$REPO/server/musicamea.env.example" "$ENV_FILE"

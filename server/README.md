@@ -7,7 +7,6 @@ You install from GitHub once; after that, updates come from the web UI.
 | File | Purpose |
 |---|---|
 | `install.sh` | As root in the VM: packages, OwnTone, users, pipe, configs, services; re-runnable |
-| `migrate-wormhole.sh` | Run by `install.sh`: moves a server installed under the old name `wormhole` (once) |
 | `musicamea.service` | systemd unit (installed as `/etc/systemd/system/musicamea.service`) |
 | `musicamea.env.example` | Settings, copied once to `/etc/musicamea/musicamea.env` |
 
@@ -113,22 +112,6 @@ systemctl restart musicamea
 ```
 
 Debian itself: `apt-get update && apt-get upgrade` now and then (as root).
-
-### Moving a server installed as `wormhole` (once)
-
-Servers installed before 2026-12-30 use the old technical name. Update them in the web UI, then
-run in the VM console as root:
-
-```sh
-/opt/wormhole/server/install.sh
-```
-
-This moves the user, `/opt/wormhole`, `/etc/wormhole/wormhole.env` and `/var/lib/wormhole` to
-`musicamea` and replaces the service; records, settings and speaker pairings stay. The music
-stops meanwhile. Afterwards the paths in this guide apply. The hostname stays, so the web UI
-keeps its address, and *Roll back* is not offered until the next update. Between the update and
-`install.sh` the server keeps running under its old name, without the default "now playing"
-picture.
 
 ## Settings, logs, troubleshooting
 
