@@ -94,7 +94,7 @@ class CoverSource:
         self.cfg, self.fetch = cfg, fetch
         contact = cfg.get("COVER_CONTACT", "").strip()
         # MusicBrainz asks for a way to reach the maintainer; nothing is sent unless set.
-        self.user_agent = f"wormhole/{__version__}" + (f" ( {contact} )" if contact else "")
+        self.user_agent = f"MUSICAmea/{__version__}" + (f" ( {contact} )" if contact else "")
 
     def search(self, album: str, artist: str, limit: int = SEARCH_LIMIT) -> List[Album]:
         raise NotImplementedError

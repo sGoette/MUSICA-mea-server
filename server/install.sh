@@ -1,5 +1,5 @@
 #!/bin/sh
-# Install or update wormhole + OwnTone on Debian 13 (trixie), amd64. Run as root:
+# Install or update the MUSICA mea server + OwnTone on Debian 13 (trixie), amd64. Run as root:
 #
 #   /opt/wormhole/server/install.sh
 #
@@ -7,7 +7,8 @@
 #   - installs Debian packages and OwnTone's official .deb (version + checksum pinned)
 #   - creates the system users `owntone` and `wormhole`, the data dirs, the PCM pipe (plus
 #     its .metadata pipe) and the record library folder (RECORDS_DIR, never emptied)
-#   - writes /etc/wormhole/wormhole.env once (never overwrites it)
+#   - writes /etc/wormhole/wormhole.env once (your values stay; only the old default name
+#     "Wormhole" becomes "MUSICA mea")
 #   - renders /etc/owntone.conf from config/owntone.conf.in (stock file kept as .dist)
 #   - installs and (re)starts the systemd services
 set -eu
@@ -78,6 +79,12 @@ if [ -f "$ENV_FILE" ]; then
             added="$added $key"
         fi
     done < "$REPO/server/wormhole.env.example"
+    # The app was called Wormhole until 2026-12: follow the rename where the old default is
+    # still set. A name chosen by the user stays.
+    if grep -qE '^(RENDERER_NAME|NOW_PLAYING_ARTIST)="?Wormhole"?$' "$ENV_FILE"; then
+        sed -i -E 's/^(RENDERER_NAME|NOW_PLAYING_ARTIST)="?Wormhole"?$/\1="MUSICA mea"/' "$ENV_FILE"
+        echo "old default name Wormhole changed to MUSICA mea"
+    fi
     echo "kept existing file${added:+; added:$added}"
 else
     install -m 0644 "$REPO/server/wormhole.env.example" "$ENV_FILE"
@@ -119,7 +126,7 @@ echo "kept as is (records.db and covers/ belong to wormhole)"
 say "OwnTone config /etc/owntone.conf"
 [ -f /etc/owntone.conf.dist ] || cp /etc/owntone.conf /etc/owntone.conf.dist
 wormhole owntone-config --user owntone --data-dir /var/cache/owntone \
-    --logfile /var/log/owntone.log --name "wormhole on %h" -o /etc/owntone.conf.new
+    --logfile /var/log/owntone.log --name "MUSICA mea on %h" -o /etc/owntone.conf.new
 mv /etc/owntone.conf.new /etc/owntone.conf
 echo "rendered from config/owntone.conf.in (stock file: /etc/owntone.conf.dist)"
 
@@ -159,7 +166,7 @@ if [ -z "$ok" ]; then
 fi
 cat <<EOF
 
-wormhole is running. Web UI:
+MUSICA mea is running. Web UI:
   http://$(hostname).local$URLPORT
   http://$(hostname -I | awk '{print $1}')$URLPORT
 Logs: journalctl -u wormhole -f    OwnTone: /var/log/owntone.log

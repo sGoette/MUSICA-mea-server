@@ -156,7 +156,7 @@ class WebTest(WebBase):
 
     def test_page_and_assets_served(self):
         with urllib.request.urlopen(self.base + "/", timeout=3) as resp:
-            self.assertIn(b"<title>Wormhole</title>", resp.read())
+            self.assertIn(b"<title>MUSICA mea</title>", resp.read())
         for path in ("/assets/app.css", "/assets/app.js", "/icons/renderer-48.png"):
             with urllib.request.urlopen(self.base + path, timeout=3) as resp:
                 self.assertEqual(resp.status, 200)

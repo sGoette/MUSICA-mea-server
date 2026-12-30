@@ -1,4 +1,8 @@
-# wormhole — project guide for Claude
+# MUSICA mea server — project guide for Claude
+
+Part of the MUSICA mea iOS app (`git/records`). Everything a user sees says "MUSICA mea";
+`wormhole` stays the technical name (package, command, service, user, paths, env files, GitHub
+repository), because installed servers update through it.
 
 Turntable → UPnP renderer → PCM pipe → OwnTone → HomePods, controlled from a web UI.
 Runs on the Mac for development and on a headless Debian 13 VM (TrueNAS CORE) as the server.
@@ -41,7 +45,7 @@ working on it. Test outcomes go in [../RESULTS.md](../RESULTS.md).
 | `src/wormhole/update.py` | Mac + server | git-based updates: check / fast-forward / rollback (`wormhole update`, web UI). |
 | `src/wormhole/web.py` | Mac + server | `wormhole web`: the JSON API (`routes()`), serves `frontend/`; starts/renames the renderer; re-execs itself after updates. |
 | `src/wormhole/zeroconf.py` | Mac + server | Announces the web API via zeroconf (`ZEROCONF_TYPE`, `_musicamea._tcp`) for the iOS app: keeps `avahi-publish` (server) or `dns-sd` (Mac) running, named like the renderer. |
-| `ui/` | Mac | Web UI sources (React + TypeScript, Vite): `index.html`, `src/` (`main.tsx`, `App.tsx` with the tabs, `api.ts` (`call`, `get`), `types.ts` (API shapes), `hooks.ts` (polling, volume sliders), `app-context.ts` (`refresh`, `flash`), `style.css`, `components/` one per part: `Player`, `Speakers`, `Records`, `RecordDialogs`, `Settings`, `Software`, `controls`, `icons`), `public/` (copied as is: `manifest.webmanifest`, `favicon.ico`, `icons/` with the masters `wormhole-dark.svg` / `wormhole-light.svg` and the files rendered from them: favicons, Home Screen, renderer icons, `now-playing.jpg`), `fingerprint.ts`. `node_modules/` git-ignored. |
+| `ui/` | Mac | Web UI sources (React + TypeScript, Vite): `index.html`, `src/` (`main.tsx`, `App.tsx` with the tabs, `api.ts` (`call`, `get`), `types.ts` (API shapes), `hooks.ts` (polling, volume sliders), `app-context.ts` (`refresh`, `flash`), `style.css`, `components/` one per part: `Player`, `Speakers`, `Records`, `RecordDialogs`, `Settings`, `Software`, `controls`, `icons`), `public/` (copied as is: `manifest.webmanifest`, `favicon.ico`, `icons/` with the master `musicamea.svg` (the iOS app's icon) and the files rendered from them: favicons, Home Screen, renderer icons, `now-playing.jpg`), `fingerprint.ts`. `node_modules/` git-ignored. |
 | `src/wormhole/frontend/` | browser | The built UI (`make ui`), committed and served as it is: `index.html`, `assets/app.js`, `assets/app.css`, the files from `ui/public/`, `build.json` (source fingerprint). Never edit by hand. |
 | `bin/wormhole` | Mac + server | POSIX sh launcher; sets `PYTHONPATH`; config `$WORMHOLE_ENV` → `/etc/wormhole/wormhole.env` → `config/local.env`. |
 | `config/local.env` | Mac | Mac settings. |
@@ -54,7 +58,7 @@ working on it. Test outcomes go in [../RESULTS.md](../RESULTS.md).
 | `tools/fake_turntable/` | Mac | T2 W stand-in: `fake_turntable.py` (live MP3/FLAC stream + UPnP control) + `frontend/` (its web UI). |
 | `tools/media/` | Mac | Test audio for the fake turntable (audio files git-ignored). |
 | `tools/dev.sh` | Mac | `make dev`: local OwnTone in the background + `wormhole web`; Ctrl+C stops both. |
-| `tools/make_icons.py` | Mac | Renders all icons and the AirPlay artwork from the two SVG masters in `ui/public/icons/` with `sips` (re-run after changing a master, then `make ui`). |
+| `tools/make_icons.py` | Mac | Renders all icons and the AirPlay artwork from the SVG master in `ui/public/icons/` with `sips` (re-run after changing the master, then `make ui`). |
 | `tools/owntone-mac/` | Mac | Build (`build.sh`) and `run.sh` for OwnTone 29.4 on the Mac. |
 | `.local/` | Mac | Git-ignored build output + runtime data (`.local/owntone/`: binary, db, log, pipe). |
 | `tests/` | Mac | `unittest` tests, `test_*.py`. |
@@ -115,8 +119,8 @@ When adding a directory or a new kind of file, update this table and the README 
 - Soft, warm greys (charcoal in dark mode), so the album covers carry the colour: no page
   header; cards, buttons and the tab bar are raised (`--raise`, `--sh-out`), the selected
   tab, inputs, tracks and switched-off speakers are pressed in (`--well`, `--sh-in`). Colours
-  and shadows only through the tokens in `:root`. The only UI colour is berry (#d4145a
-  to #a60a45): `--switch` on toggle switches and `--primary` on primary buttons (`class
+  and shadows only through the tokens in `:root`. The only UI colour is teal, the iOS
+  app's accent colour (#518e9d, to #3a6d7a): `--switch` on toggle switches and `--primary` on primary buttons (`class
   "primary"`: the one next best click of a form or panel, e.g. Save, Search, Update now; a
   list of actions stays plain; disabled, a primary button looks plain); `--err` for errors.
 

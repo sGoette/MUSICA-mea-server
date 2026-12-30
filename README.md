@@ -1,6 +1,8 @@
-# wormhole
+# MUSICA mea server
 
-Turntable → UPnP renderer → PCM pipe → OwnTone → HomePods, controlled from a web UI.
+Turntable → UPnP renderer → PCM pipe → OwnTone → HomePods, controlled from a web UI
+and the MUSICA mea iOS app. `wormhole` is the technical name: the Python package, the command,
+the systemd service, the paths on the server and the GitHub repository.
 The plan lives in [.claude/STRATEGY.md](.claude/STRATEGY.md); test results go in `RESULTS.md`
 (local only, git-ignored: it names devices and addresses from the home network).
 
@@ -31,7 +33,7 @@ make test             # unit tests
 make turntable        # fake turntable (stands in for the Pro-Ject T2 W)
 make owntone-build    # once: OwnTone into .local/owntone
 make owntone-run      # OwnTone in the foreground
-make web              # web UI + UPnP renderer "Wormhole (Mac)": http://localhost:8766
+make web              # web UI + UPnP renderer "MUSICA mea (Mac)": http://localhost:8766
 make dev              # both at once: OwnTone in the background, web UI; Ctrl+C stops both
 make ui               # build the web UI (ui/) into src/wormhole/frontend/; commit both
 make ui-dev           # web UI with live reload on :5173, API from make web / make dev

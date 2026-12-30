@@ -22,7 +22,7 @@ def cmd_info(cfg: Dict[str, str], _args: argparse.Namespace) -> int:
             else cur["reason"]
     except UpdateError as exc:
         release = str(exc)
-    print(f"wormhole {__version__}  commit: {release}")
+    print(f"MUSICA mea server {__version__}  commit: {release}")
     print(f"python   {platform.python_version()} on {platform.system()} {platform.release()}")
     print(f"config   {cfg.get('_SOURCE', 'none found')}")
     for key in sorted(k for k in cfg if not k.startswith("_")):
@@ -166,7 +166,7 @@ def build_parser() -> argparse.ArgumentParser:
     oc.add_argument("--user", required=True, help="user OwnTone runs as")
     oc.add_argument("--data-dir", required=True, help="database + cache directory")
     oc.add_argument("--logfile", required=True)
-    oc.add_argument("--name", default="wormhole on %h", help="library name (%%h = hostname)")
+    oc.add_argument("--name", default="MUSICA mea on %h", help="library name (%%h = hostname)")
     oc.add_argument("--dir", action="append", default=[], help="extra library directory")
     oc.add_argument("-o", "--output", help="write here instead of stdout")
     oc.set_defaults(func=cmd_owntone_config)

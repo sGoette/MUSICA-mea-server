@@ -68,7 +68,8 @@ export function Software({ active }: { active: boolean }) {
           if (u.commit && u.commit !== before) { location.reload(); return; }
         } catch { /* restarting */ }
       }
-      setStatus({ text: "wormhole did not come back within 60 s; check the VM.", cls: "err" });
+      setStatus({ text: "MUSICA mea did not come back within 60 s; check the VM.",
+                  cls: "err" });
     } catch (e) { setStatus({ text: message(e), cls: "err" }); }
     setBusy(false);
   };

@@ -555,7 +555,7 @@ def serve(cfg: Dict[str, str], port: int) -> int:
             raise SystemExit(f"cannot start UPnP renderer: {exc}") from None
     if cfg.get("ZEROCONF_TYPE"):
         app.announcer = Announcer(cfg["ZEROCONF_TYPE"], port, app.server_id())
-        app.announcer.start(app.renderer_name() or "wormhole")
+        app.announcer.start(app.renderer_name() or "MUSICA mea")
     restart = threading.Event()
 
     def request_restart() -> None:

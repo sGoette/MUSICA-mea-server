@@ -11,14 +11,14 @@ CFG = {"OWNTONE_URL": "http://localhost:3689", "PCM_PIPE": "/var/lib/wormhole/li
 class RenderTest(unittest.TestCase):
     def render(self, **kw):
         args = dict(user="owntone", data_dir=Path("/var/cache/owntone"),
-                    logfile=Path("/var/log/owntone.log"), name="wormhole on %h")
+                    logfile=Path("/var/log/owntone.log"), name="MUSICA mea on %h")
         args.update(kw)
         return owntoneconf.render(CFG, **args)
 
     def test_server_values(self):
         text = self.render()
         for line in ('uid = "owntone"', 'db_path = "/var/cache/owntone/songs3.db"',
-                     'logfile = "/var/log/owntone.log"', 'name = "wormhole on %h"',
+                     'logfile = "/var/log/owntone.log"', 'name = "MUSICA mea on %h"',
                      "port = 3689", 'directories = { "/var/lib/wormhole/library" }',
                      "pipe_sample_rate = 48000", "pipe_bits_per_sample = 16",
                      "loglevel = info", 'user_agent = "AirPlay/999.0.0"'):

@@ -1,6 +1,6 @@
 # Server: headless Debian VM on TrueNAS CORE
 
-wormhole and OwnTone run in a small Debian 13 (trixie) VM without a desktop. The VM gets its
+The MUSICA mea server (technical name: `wormhole`) and OwnTone run in a small Debian 13 (trixie) VM without a desktop. The VM gets its
 own LAN address, which multicast discovery needs (HomePods via mDNS, the turntable via SSDP).
 You install from GitHub once; after that, updates come from the web UI.
 
@@ -90,7 +90,7 @@ git clone https://github.com/sGoette/wormhole.git /opt/wormhole
 It ends with the web UI address. Open it on the Mac or iPhone and:
 - switch on the HomePods (an Apple TV asks for the PIN it shows; press **Pair**)
 - in the Pro-Ject Control app (or Bubble UPnP, or `make turntable` on the Mac),
-  choose the speaker **"Wormhole"**. To rename it: web UI → settings (gear icon) → Renderer.
+  choose the speaker **"MUSICA mea"**. To rename it: web UI → settings (gear icon) → Renderer.
   The app then lists it as a new device; select it once more.
 
 On the iPhone, Safari → Share → **Add to Home Screen** makes the web UI an app.
@@ -131,7 +131,7 @@ Debian itself: `apt-get update && apt-get upgrade` now and then (as root).
   a Mac: `dns-sd -B _musicamea._tcp`.
 - Logs: `journalctl -u wormhole -f` · OwnTone: `/var/log/owntone.log`
 - Status: `systemctl status owntone wormhole` · `/opt/wormhole/bin/wormhole info`
-- "Wormhole" not visible in the turntable app, or no HomePods listed: check that the VM's NIC
+- "MUSICA mea" not visible in the turntable app, or no HomePods listed: check that the VM's NIC
   is attached to the LAN interface (bridged) and that it has an address in your LAN
   (`hostname -I`).
 

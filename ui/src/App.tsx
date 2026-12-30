@@ -48,7 +48,7 @@ export function App() {
     try { localStorage.setItem(TAB_KEY, tab); } catch { /* see rememberedTab() */ }
   }, [tab]);
 
-  const conn = unreachable ? "Wormhole is not reachable. Is the server running?"
+  const conn = unreachable ? "MUSICA mea is not reachable. Is the server running?"
     : state?.error ? `OwnTone: ${state.error}` : "";
   const rec = state?.now_playing ?? null;
   const show = (t: Tab) => { setTab(t); window.scrollTo(0, 0); };

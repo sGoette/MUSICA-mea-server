@@ -1,8 +1,8 @@
-/* wormhole web UI. Phone first (Home Screen app on iPhone), wider screens get a grid.
+/* MUSICA mea web UI. Phone first (Home Screen app on iPhone), wider screens get a grid.
    Soft surfaces in warm greys (charcoal in the dark palette): cards and buttons are raised
    by a light and a dark shadow, the selected tab, inputs and tracks are pressed in. The
-   album covers carry the colour; the UI's own colour is berry, on switches and primary
-   buttons. */
+   album covers carry the colour; the UI's own colour is teal, the iOS app's
+   accent colour, on switches and primary buttons. */
 
 :root {
   --bg: #e7e4df; --bg-top: #efede9;  /* page: a soft light falling from the top */
@@ -11,8 +11,8 @@
   --surface: #dcd8d2;  /* flat fills: empty covers, placeholders */
   --fg: #2d2a26; --muted: #7d776f; --line: rgb(45 42 38 / 10%);
   --on-fg: #f3f0eb;  /* text and icons on filled (--fg) controls */
-  --switch: #a60a45;  /* berry: toggle switches */
-  --primary: linear-gradient(145deg, #d4145a, #a60a45);  /* berry: the next best click */
+  --switch: #518e9d;  /* teal, the iOS app's AccentColor: toggle switches */
+  --primary: linear-gradient(145deg, #518e9d, #3a6d7a);  /* teal: the next best click */
   --on-primary: #fff;
   --err: #c0392b;  /* error messages: they must stand out */
   --sh-out: 6px 6px 16px rgb(110 98 84 / 28%), -6px -6px 16px rgb(255 255 255 / 75%);
@@ -187,13 +187,13 @@ input[type=text]:focus, select:focus { outline: 2px solid var(--muted); outline-
 .row button:active, .text-btn:active { box-shadow: var(--sh-in); }
 button:disabled { opacity: .4; cursor: default; }
 /* Primary: the one next best click of a form or panel (Save, Search, Update now), filled in
-   berry. Disabled, it falls back to a plain button, so it doesn't call for a click
+   teal. Disabled, it falls back to a plain button, so it doesn't call for a click
    it can't take. One per form: a list of actions (search results) stays plain. */
 button.primary {
   background: var(--primary); color: var(--on-primary); font-weight: 700;
   box-shadow: var(--sh-out-sm), inset 0 1px 0 rgb(255 255 255 / 25%);
 }
-button.primary:active { box-shadow: inset 2px 2px 6px rgb(60 0 20 / 40%); }
+button.primary:active { box-shadow: inset 2px 2px 6px rgb(10 35 42 / 45%); }
 button.primary:disabled {
   background: var(--raise); color: var(--muted); box-shadow: var(--sh-out-sm); opacity: 1;
 }

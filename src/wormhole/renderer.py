@@ -36,7 +36,7 @@ SSDP_ADDR, SSDP_PORT = "239.255.255.250", 1900
 MAX_AGE = 1800
 # How often SSDP re-checks our LAN address (DHCP may still be running at boot, or renew).
 ADDRESS_CHECK = 5.0
-SERVER = f"{platform.system()}/{platform.release()} UPnP/1.0 wormhole/{__version__}"
+SERVER = f"{platform.system()}/{platform.release()} UPnP/1.0 MUSICAmea/{__version__}"
 
 DEVICE_TYPE = "urn:schemas-upnp-org:device:MediaRenderer:1"
 AVT = "urn:schemas-upnp-org:service:AVTransport:1"
@@ -261,8 +261,8 @@ def description_xml(name: str, udn: str) -> bytes:
         "<specVersion><major>1</major><minor>0</minor></specVersion><device>"
         f"<deviceType>{DEVICE_TYPE}</deviceType>"
         f"<friendlyName>{escape(name)}</friendlyName>"
-        "<manufacturer>wormhole</manufacturer>"
-        "<modelName>wormhole renderer</modelName>"
+        "<manufacturer>MUSICA mea</manufacturer>"
+        "<modelName>MUSICA mea server</modelName>"
         f"<modelNumber>{__version__}</modelNumber>"
         "<modelDescription>UPnP renderer feeding OwnTone (AirPlay 2)</modelDescription>"
         f"<UDN>{udn}</UDN><iconList>{icons}</iconList><serviceList>{services}</serviceList>"

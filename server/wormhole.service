@@ -1,7 +1,7 @@
 # systemd unit for wormhole. install.sh replaces @REPO@ and installs it as
 # /etc/systemd/system/wormhole.service. Logs: journalctl -u wormhole -f
 [Unit]
-Description=wormhole: turntable UPnP renderer + web UI for OwnTone
+Description=MUSICA mea: turntable UPnP renderer + web UI for OwnTone
 Wants=network-online.target
 After=network-online.target owntone.service
 

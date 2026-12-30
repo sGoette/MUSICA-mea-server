@@ -94,7 +94,7 @@ class MusicBrainzTest(unittest.TestCase):
         src = self.source({MusicBrainz.api: [as_json(MB_SEARCH)]})
         src.search("x", "")
         self.assertEqual(self.web.requests[0][1]["User-Agent"],
-                         f"wormhole/{covers.__version__}")
+                         f"MUSICAmea/{covers.__version__}")
         src = self.source({MusicBrainz.api: [as_json(MB_SEARCH)]},
                           {"COVER_CONTACT": "https://example.org/wormhole"})
         src.search("x", "")

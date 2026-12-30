@@ -174,7 +174,7 @@ class HTTPApp:
     def __init__(self, router: Router, static: Optional[StaticFiles] = None,
                  errors: Optional[Dict[Type[BaseException], Callable[[BaseException],
                                                                      Response]]] = None,
-                 server_name: str = "wormhole"):
+                 server_name: str = "MUSICAmea"):
         self.router, self.static, self.server_name = router, static, server_name
         self.errors = errors or {}  # exception type -> response (e.g. ValueError -> 400)
 

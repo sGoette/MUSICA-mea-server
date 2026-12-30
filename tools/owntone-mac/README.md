@@ -28,7 +28,7 @@ make web                    # terminal 2 → http://localhost:8766
 The page lists every speaker with an on/off switch and its own volume slider, and starts or
 stops the feed into the pipe (tone, a file from `tools/media/`, or the fake turntable URL).
 
-`make web` also starts the UPnP renderer **"Wormhole (Mac)"** (`RENDERER_NAME` in
+`make web` also starts the UPnP renderer **"MUSICA mea (Mac)"** (`RENDERER_NAME` in
 `config/local.env`). It shows up as a speaker in the fake turntable (`make turntable`),
 Bubble UPnP and, presumably, the Pro-Ject Control app. Play there → the stream goes through
 the feed into OwnTone → selected HomePods. The web UI shows the renderer's state.
