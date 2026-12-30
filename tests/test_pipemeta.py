@@ -9,7 +9,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from wormhole.pipemeta import PICTURE_MAX, MetadataPipe, item, items
+from musicamea.pipemeta import PICTURE_MAX, MetadataPipe, item, items
 
 ITEM = re.compile(r"<item><type>([0-9a-f]{8})</type><code>([0-9a-f]{8})</code>"
                   r"<length>(\d+)</length>\n<data encoding=\"base64\">\n([A-Za-z0-9+/=]*)"

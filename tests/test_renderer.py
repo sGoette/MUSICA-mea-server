@@ -10,8 +10,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from test_fake_turntable import ft  # tools/fake_turntable/, loaded as a module
 from test_owntone import FakeOwnTone
 from test_web import FakeFeeder
-from wormhole import renderer as rd
-from wormhole.feed import FeedControl
+from musicamea import renderer as rd
+from musicamea.feed import FeedControl
 
 URI = "http://192.0.2.10:8765/live/tone/stream.mp3"
 
@@ -225,7 +225,7 @@ class RendererTest(unittest.TestCase):
         renderer = self.service.renderer
         renderer.lossless_port = 8146
         renderer.probe = lambda url: "audio/x-flac" if url.endswith(":8146/") else ""
-        with self.assertLogs("wormhole.renderer", "INFO") as logs:
+        with self.assertLogs("musicamea.renderer", "INFO") as logs:
             ft.set_uri(self.r, URI, ft.didl_lite("tone", URI, "audio/mpeg"))
             ft.play(self.r)
         self.assertEqual(FakeFeeder.instances[-1].source, "http://192.0.2.10:8146/")

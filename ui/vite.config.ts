@@ -1,4 +1,4 @@
-// Builds the UI into src/wormhole/frontend/, which the server serves as it is (no Node on
+// Builds the UI into src/musicamea/frontend/, which the server serves as it is (no Node on
 // the server). Fixed file names: StaticFiles revalidates with ETags, so no hashes needed.
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -8,13 +8,13 @@ import { defineConfig, type Plugin } from "vite";
 import { fingerprint } from "./fingerprint.ts";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
-const OUT = resolve(ROOT, "../src/wormhole/frontend");
-// `make ui-dev`: API calls go to the wormhole web server (make web / make dev).
-const API = process.env.WORMHOLE_API ?? "http://localhost:8766";
+const OUT = resolve(ROOT, "../src/musicamea/frontend");
+// `make ui-dev`: API calls go to the musicamea web server (make web / make dev).
+const API = process.env.MUSICAMEA_API ?? "http://localhost:8766";
 
 function stamp(): Plugin {
   return {
-    name: "wormhole-stamp",
+    name: "musicamea-stamp",
     apply: "build",
     closeBundle() {
       const source = fingerprint(ROOT);

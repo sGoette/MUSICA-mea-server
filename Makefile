@@ -9,8 +9,8 @@ help:
 test: ## Run unit tests locally
 	PYTHONPATH=src $(PY) -m unittest discover -s tests -v
 
-run: ## Run wormhole locally (make run ARGS="info")
-	WORMHOLE_ENV=config/local.env bin/wormhole $(ARGS)
+run: ## Run musicamea locally (make run ARGS="info")
+	MUSICAMEA_ENV=config/local.env bin/musicamea $(ARGS)
 
 turntable: ## Fake turntable web UI on :8765 (options: TT_ARGS="--list")
 	$(PY) tools/fake_turntable/fake_turntable.py $(TT_ARGS)
@@ -22,16 +22,16 @@ owntone-run: ## Run local OwnTone in the foreground (web UI :3689)
 	tools/owntone-mac/run.sh
 
 web: ## Web UI: speakers, volumes, feed (http://localhost:8766)
-	WORMHOLE_ENV=config/local.env bin/wormhole web
+	MUSICAMEA_ENV=config/local.env bin/musicamea web
 
 dev: ## Local OwnTone + web UI in one go (Ctrl+C stops both)
 	tools/dev.sh
 
-ui: ## Build the web UI (ui/) into src/wormhole/frontend; commit both
+ui: ## Build the web UI (ui/) into src/musicamea/frontend; commit both
 	cd ui && { [ -d node_modules ] || npm ci; } && npm run build
 
 ui-dev: ## Web UI with live reload on http://localhost:5173 (API: make web or make dev)
 	cd ui && { [ -d node_modules ] || npm ci; } && npm run dev
 
 feed: ## Feed PCM into OwnTone's pipe (make feed INPUT=tone|file|URL)
-	WORMHOLE_ENV=config/local.env bin/wormhole feed $(if $(INPUT),--input "$(INPUT)")
+	MUSICAMEA_ENV=config/local.env bin/musicamea feed $(if $(INPUT),--input "$(INPUT)")

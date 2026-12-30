@@ -1,4 +1,4 @@
-// Shapes of wormhole's JSON API (src/wormhole/web.py), as far as the UI uses them.
+// Shapes of musicamea's JSON API (src/musicamea/web.py), as far as the UI uses them.
 
 export interface Output {
   id: string;

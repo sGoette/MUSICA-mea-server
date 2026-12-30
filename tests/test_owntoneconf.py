@@ -2,9 +2,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from wormhole import owntoneconf
+from musicamea import owntoneconf
 
-CFG = {"OWNTONE_URL": "http://localhost:3689", "PCM_PIPE": "/var/lib/wormhole/library/turntable",
+CFG = {"OWNTONE_URL": "http://localhost:3689", "PCM_PIPE": "/var/lib/musicamea/library/turntable",
        "PIPE_SAMPLE_RATE": "48000", "PIPE_BITS": "16", "LOG_LEVEL": "DEBUG"}
 
 
@@ -19,7 +19,7 @@ class RenderTest(unittest.TestCase):
         text = self.render()
         for line in ('uid = "owntone"', 'db_path = "/var/cache/owntone/songs3.db"',
                      'logfile = "/var/log/owntone.log"', 'name = "MUSICA mea on %h"',
-                     "port = 3689", 'directories = { "/var/lib/wormhole/library" }',
+                     "port = 3689", 'directories = { "/var/lib/musicamea/library" }',
                      "pipe_sample_rate = 48000", "pipe_bits_per_sample = 16",
                      "loglevel = info", 'user_agent = "AirPlay/999.0.0"'):
             self.assertIn(line, text)
@@ -27,7 +27,7 @@ class RenderTest(unittest.TestCase):
 
     def test_extra_library_dirs(self):
         text = self.render(extra_dirs=[Path("/m/media")])
-        self.assertIn('directories = { "/var/lib/wormhole/library", "/m/media" }', text)
+        self.assertIn('directories = { "/var/lib/musicamea/library", "/m/media" }', text)
 
     def test_quotes_rejected(self):
         with self.assertRaises(ValueError):

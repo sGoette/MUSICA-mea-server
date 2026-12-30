@@ -1,4 +1,4 @@
-// Calls to wormhole's JSON API (src/wormhole/web.py). Every /api path used here must exist
+// Calls to musicamea's JSON API (src/musicamea/web.py). Every /api path used here must exist
 // in web.routes() (tests/test_web.py checks the paths in ui/src).
 
 export class ApiError extends Error {

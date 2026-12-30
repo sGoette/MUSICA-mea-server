@@ -1,5 +1,5 @@
 #!/bin/sh
-# Mac: local OwnTone in the background plus wormhole's web UI in the foreground.
+# Mac: local OwnTone in the background plus musicamea's web UI in the foreground.
 # Ctrl+C stops both. An OwnTone already answering on OWNTONE_URL is used and left running.
 set -eu
 
@@ -49,4 +49,4 @@ else
     echo " up at $OWNTONE_URL (output: $OUT)"
 fi
 
-WORMHOLE_ENV=config/local.env bin/wormhole web
+MUSICAMEA_ENV=config/local.env bin/musicamea web

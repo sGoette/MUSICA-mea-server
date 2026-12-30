@@ -62,6 +62,8 @@ ICONS = {f"/icons/renderer-{s}.png": ICON_DIR / f"renderer-{s}.png" for s in ICO
 def udn_for(name: str) -> str:
     """Stable per host + name: control points recognise us after a restart, and a new name
     is a new device for them (so none keeps showing the old name from its cache)."""
+    # "wormhole" (the old technical name) stays: another seed would make every renderer a new
+    # device, to be selected again in the turntable app.
     seed = f"wormhole-renderer.{socket.gethostname()}.{name}"
     return "uuid:" + str(uuid.uuid5(uuid.NAMESPACE_DNS, seed))
 
@@ -986,7 +988,7 @@ class SSDP:
 # --------------------------------------------------------------------------- service
 
 class RendererService:
-    """Renderer + HTTP server + SSDP + eventing, started from `wormhole web`."""
+    """Renderer + HTTP server + SSDP + eventing, started from `musicamea web`."""
 
     def __init__(self, name: str, port: int, feed_control, owntone: Optional[OwnTone],
                  host_ip: Optional[str] = None, ssdp: bool = True,

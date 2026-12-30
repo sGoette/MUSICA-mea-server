@@ -7,7 +7,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import List, Tuple
 
-from wormhole.owntone import OwnTone, OwnToneError
+from musicamea.owntone import OwnTone, OwnToneError
 
 OUTPUTS = {"outputs": [
     {"id": "111", "name": "Kitchen HomePod", "type": "AirPlay", "selected": False,
@@ -132,12 +132,12 @@ class OwnToneTest(unittest.TestCase):
 
     def test_play_pipe_sets_now_playing_before_starting(self):
         # OwnTone sends metadata only when playback starts, so: add, set it, then play
-        self.ot.artwork = Path("/srv/wormhole/now playing.jpg")
+        self.ot.artwork = Path("/srv/musicamea/now playing.jpg")
         self.ot.title, self.ot.artist = "Turntable", "Kitchen & Co"
         self.ot.play_pipe("turntable")
         self.assertEqual([r[:2] for r in self.fake.requests[-3:]], [
             ("POST", "/api/queue/items/add?uris=library:track:7&clear=true"),
-            ("PUT", "/api/queue/items/42?artwork_url=file:/srv/wormhole/now%20playing.jpg"
+            ("PUT", "/api/queue/items/42?artwork_url=file:/srv/musicamea/now%20playing.jpg"
                     "&title=Turntable&artist=Kitchen%20%26%20Co"),
             ("PUT", "/api/player/play")])
 
@@ -156,15 +156,15 @@ class OwnToneTest(unittest.TestCase):
                 raise OwnToneError("PUT /api/queue/items/42: HTTP 400")
             return real(method, path, body)
         self.ot._request = request
-        with self.assertLogs("wormhole.owntone", "WARNING"):
+        with self.assertLogs("musicamea.owntone", "WARNING"):
             self.ot.play_pipe("turntable")
         self.assertEqual(self.fake.requests[-1][:2], ("PUT", "/api/player/play"))
 
     def test_set_playing_artwork_by_path(self):
-        self.ot.set_playing_artwork(Path("/var/lib/wormhole/records/airplay/1 a.jpg"))
+        self.ot.set_playing_artwork(Path("/var/lib/musicamea/records/airplay/1 a.jpg"))
         self.assertEqual(self.fake.requests[-1][:2], (
             "PUT", "/api/queue/items/now_playing?artwork_url="
-                   "file:/var/lib/wormhole/records/airplay/1%20a.jpg"))
+                   "file:/var/lib/musicamea/records/airplay/1%20a.jpg"))
 
     def test_play_pipe_unknown_name(self):
         with self.assertRaisesRegex(OwnToneError, "no unique pipe named 'other'.*turntable"):
@@ -196,7 +196,7 @@ class LogTest(unittest.TestCase):
         import tempfile
         import time
         from pathlib import Path
-        from wormhole.owntone import log_problems_since
+        from musicamea.owntone import log_problems_since
         with tempfile.TemporaryDirectory() as d:
             log = Path(d) / "owntone.log"
             log.write_text(REAL_LOG)

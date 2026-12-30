@@ -1,16 +1,16 @@
-# systemd unit for wormhole. install.sh replaces @REPO@ and installs it as
-# /etc/systemd/system/wormhole.service. Logs: journalctl -u wormhole -f
+# systemd unit for musicamea. install.sh replaces @REPO@ and installs it as
+# /etc/systemd/system/musicamea.service. Logs: journalctl -u musicamea -f
 [Unit]
 Description=MUSICA mea: turntable UPnP renderer + web UI for OwnTone
 Wants=network-online.target
 After=network-online.target owntone.service
 
 [Service]
-User=wormhole
-Group=wormhole
-Environment=WORMHOLE_ENV=/etc/wormhole/wormhole.env
+User=musicamea
+Group=musicamea
+Environment=MUSICAMEA_ENV=/etc/musicamea/musicamea.env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=@REPO@/bin/wormhole web
+ExecStart=@REPO@/bin/musicamea web
 # Lets the unprivileged user open port 80 (WEB_EXTRA_PORT), nothing else.
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 # Updates from the web UI re-execute the process in place (same PID); this only covers crashes.

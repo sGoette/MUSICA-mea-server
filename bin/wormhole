@@ -1,16 +1,12 @@
 #!/bin/sh
-# Launcher that works identically on the Mac and on the server (POSIX sh, no install step).
-# Config: $WORMHOLE_ENV if set, else /etc/wormhole/wormhole.env (server), else config/local.env.
+# Old name of bin/musicamea. An installed server's wormhole.service starts this from the update
+# in the web UI until install.sh has moved the server (server/migrate-wormhole.sh).
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-if [ -z "$WORMHOLE_ENV" ]; then
-    if [ -f /etc/wormhole/wormhole.env ]; then
-        WORMHOLE_ENV=/etc/wormhole/wormhole.env
-    else
-        WORMHOLE_ENV="$ROOT/config/local.env"
-    fi
+if [ -z "$WORMHOLE_ENV" ] && [ -f /etc/wormhole/wormhole.env ]; then
+    WORMHOLE_ENV=/etc/wormhole/wormhole.env
 fi
-export WORMHOLE_ENV
-PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
-export PYTHONPATH
-exec "${WORMHOLE_PYTHON:-python3}" -m wormhole "$@"
+if [ -n "$WORMHOLE_ENV" ]; then
+    export MUSICAMEA_ENV="$WORMHOLE_ENV"
+fi
+exec "$ROOT/bin/musicamea" "$@"

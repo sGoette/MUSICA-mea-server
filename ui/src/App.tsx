@@ -17,7 +17,7 @@ const TABS = [
   { id: "settings", label: "Settings", icon: <GearIcon /> },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
-const TAB_KEY = "wormhole.tab";
+const TAB_KEY = "musicamea.tab";
 const isTab = (v: unknown): v is Tab => TABS.some((t) => t.id === v);
 
 // The tab survives a reload: #records in the address, and the browser's storage for the

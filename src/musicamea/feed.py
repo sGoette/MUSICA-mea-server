@@ -175,7 +175,7 @@ class Feeder:
             chunk = stdout.read1(CHUNK)
             if not chunk:
                 return "ffmpeg ended its output", first_data_pending
-            # Start OwnTone first: its own queue item has wormhole's "now playing" info, and
+            # Start OwnTone first: its own queue item has musicamea's "now playing" info, and
             # OwnTone's autostart then finds the pipe already playing. (With pipe_autostart
             # off there is no reader until playback starts, so waiting first would hang.)
             if first_data_pending:

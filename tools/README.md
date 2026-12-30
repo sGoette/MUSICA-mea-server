@@ -5,7 +5,7 @@ Never installed on the server.
 ## dev.sh
 
 `make dev` starts the local OwnTone (`owntone-mac/run.sh`) in the background, waits until its
-API answers, then runs `wormhole web` in the foreground. Ctrl+C stops both. OwnTone's console
+API answers, then runs `musicamea web` in the foreground. Ctrl+C stops both. OwnTone's console
 output goes to `.local/owntone/var/owntone.out` (its log stays in `owntone.log`). If an OwnTone
 already answers on `OWNTONE_URL`, it is used and left running.
 
@@ -41,4 +41,4 @@ Renders every icon from the master `ui/public/icons/musicamea.svg` (the iOS app'
 Screen and manifest icons, the UPnP renderer icons (48/120/256) and the 2160x2160
 `now-playing.jpg` that OwnTone shows on AirPlay screens. Re-run after changing the master:
 `python3 tools/make_icons.py`, then `make ui` (the build copies `ui/public/` into
-`src/wormhole/frontend/`).
+`src/musicamea/frontend/`).

@@ -1,6 +1,6 @@
 """Web UI backend: JSON API for speakers, player, records, renderer name and updates.
 
-The page itself is static (src/wormhole/frontend/), served by httpserver.StaticFiles.
+The page itself is static (src/musicamea/frontend/), served by httpserver.StaticFiles.
 Listens on all interfaces so an iPhone on the LAN can use it.
 """
 
@@ -356,7 +356,7 @@ class App:
             self._apply_now_playing(send=True)
 
     def _restore_now_playing(self) -> None:
-        """After a restart (an update re-executes wormhole): the record chosen before."""
+        """After a restart (an update re-executes musicamea): the record chosen before."""
         saved = self.settings.get("now_playing_record")
         if saved is None or self.records is None:
             return
@@ -462,7 +462,7 @@ class App:
 
 
 def routes(app: App) -> Router:
-    """Every endpoint the frontend uses (ui/src/, built into src/wormhole/frontend/)."""
+    """Every endpoint the frontend uses (ui/src/, built into src/musicamea/frontend/)."""
     r = Router()
     r.add("GET", "/api/state", lambda req: app.state())
     r.add("PUT", "/api/outputs/{id}",
@@ -520,7 +520,7 @@ def extra_port(cfg: Dict[str, str]) -> Optional[int]:
 
 def listen_extra(port: Optional[int], handler) -> Optional[QuietHTTPServer]:
     """Serve the UI on the extra port too. Not fatal when it fails (port 80 needs
-    CAP_NET_BIND_SERVICE, granted by server/wormhole.service): WEB_PORT still works."""
+    CAP_NET_BIND_SERVICE, granted by server/musicamea.service): WEB_PORT still works."""
     if port is None:
         return None
     try:
@@ -586,10 +586,10 @@ def serve(cfg: Dict[str, str], port: int) -> int:
 
 
 def _reexec() -> None:
-    """Replace this process with a fresh `wormhole web` that loads the updated code.
+    """Replace this process with a fresh `musicamea web` that loads the updated code.
     Same PID, so systemd (server) and the terminal (Mac) keep tracking it. Sockets are not
     inherited (Python makes them non-inheritable), so the ports are free again."""
-    argv = [sys.executable, "-m", "wormhole"] + sys.argv[1:]
+    argv = [sys.executable, "-m", "musicamea"] + sys.argv[1:]
     log.info("restarting: %s", " ".join(argv))
     logging.shutdown()
     os.execv(sys.executable, argv)

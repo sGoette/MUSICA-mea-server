@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Render every icon and artwork file from the SVG master in ui/public/icons/
-(run `make ui` afterwards: the build copies them into src/wormhole/frontend/icons/).
+(run `make ui` afterwards: the build copies them into src/musicamea/frontend/icons/).
 
 Mac only: uses macOS's `sips` to rasterize the SVG. The server just serves the results.
 Re-run after changing the master: python3 tools/make_icons.py

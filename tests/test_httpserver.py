@@ -7,7 +7,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from wormhole.httpserver import (HTTPApp, HTTPError, QuietHTTPServer, Response, Router,
+from musicamea.httpserver import (HTTPApp, HTTPError, QuietHTTPServer, Response, Router,
                                  StaticFiles, worth_logging)
 
 
@@ -108,7 +108,7 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(self.fetch("/api/fail", "POST")[::2],
                          (409, b'{"retry": true, "ok": false, "error": "busy"}'))
         self.assertEqual(self.fetch("/api/value", "POST")[::2], (400, b"bad value"))
-        with self.assertLogs("wormhole.httpserver", "ERROR"):
+        with self.assertLogs("musicamea.httpserver", "ERROR"):
             status, _, body = self.fetch("/api/crash", "POST")
         self.assertEqual(status, 500)
         self.assertIn(b"boom", body)
@@ -146,7 +146,7 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(headers["Content-Length"], str(len("<title>t</title>")))
 
     def test_access_log_only_has_failed_requests(self):
-        with self.assertLogs("wormhole.httpserver", "DEBUG") as logs:
+        with self.assertLogs("musicamea.httpserver", "DEBUG") as logs:
             self.fetch("/api/data")
             etag = self.fetch("/")[1]["ETag"]
             self.fetch("/", headers={"If-None-Match": etag})  # 304

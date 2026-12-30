@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from wormhole.update import UpdateError, Updater
+from musicamea.update import UpdateError, Updater
 
 
 def git(cwd: Path, *args: str) -> str:

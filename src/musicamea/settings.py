@@ -1,7 +1,7 @@
 """Settings changed from the web UI, kept in a small JSON file (SETTINGS_FILE).
 
 The env file holds the defaults and is root-owned on the server; this file belongs to the
-`wormhole` user, so the web UI can write it. A value here wins over the env file's.
+`musicamea` user, so the web UI can write it. A value here wins over the env file's.
 """
 
 import json

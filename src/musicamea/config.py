@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from typing import Dict, Optional
 
-# The repo checkout, on the Mac and the server (src/wormhole/config.py -> ../../).
+# The repo checkout, on the Mac and the server (src/musicamea/config.py -> ../../).
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -24,7 +24,7 @@ def parse_env_file(path: Path) -> Dict[str, str]:
 
 def load(path: Optional[str] = None) -> Dict[str, str]:
     """File values first, then os.environ wins for any key it defines."""
-    env_path = path or os.environ.get("WORMHOLE_ENV")
+    env_path = path or os.environ.get("MUSICAMEA_ENV")
     values: Dict[str, str] = {}
     if env_path and Path(env_path).is_file():
         values = parse_env_file(Path(env_path))

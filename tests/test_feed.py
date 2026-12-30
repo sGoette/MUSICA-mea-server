@@ -6,7 +6,7 @@ import time
 import unittest
 from pathlib import Path
 
-from wormhole import config, feed
+from musicamea import config, feed
 
 
 class FfmpegCommandTest(unittest.TestCase):
@@ -66,7 +66,7 @@ class AudioStreamTest(unittest.TestCase):
         ]
         f = feed.Feeder("tone", Path("/tmp/x"), 44100, 16)
         errors = feed.deque(maxlen=10)
-        with self.assertLogs("wormhole.feed", "INFO"):
+        with self.assertLogs("musicamea.feed", "INFO"):
             f._drain(iter((line + "\n").encode() for line in log_lines), errors)
         self.assertEqual(f.input, {"codec": "flac", "rate": 48000, "bits": 24, "lossless": True})
         self.assertEqual(list(errors), ["[tcp @ 0x7f] Connection reset by peer",
@@ -175,7 +175,7 @@ class ConfigPathTest(unittest.TestCase):
             config.path({}, "P")
 
     def test_shipped_configs_have_feed_settings(self):
-        for name in ("config/local.env", "server/wormhole.env.example"):
+        for name in ("config/local.env", "server/musicamea.env.example"):
             cfg = config.parse_env_file(config.ROOT / name)
             for key in ("PCM_PIPE", "PIPE_SAMPLE_RATE", "PIPE_BITS", "OWNTONE_URL"):
                 self.assertIn(key, cfg, f"{key} missing in {name}")

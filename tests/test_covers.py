@@ -5,8 +5,8 @@ import unittest
 import urllib.parse
 from typing import Dict, List, Tuple
 
-from wormhole import covers
-from wormhole.covers import COVER_BYTES_MAX, CoverError, ITunes, MusicBrainz, image_kind
+from musicamea import covers
+from musicamea.covers import COVER_BYTES_MAX, CoverError, ITunes, MusicBrainz, image_kind
 
 JPEG = b"\xff\xd8\xff\xe0" + b"j" * 1000
 PNG = b"\x89PNG\r\n\x1a\n" + b"p" * 1000
@@ -96,10 +96,10 @@ class MusicBrainzTest(unittest.TestCase):
         self.assertEqual(self.web.requests[0][1]["User-Agent"],
                          f"MUSICAmea/{covers.__version__}")
         src = self.source({MusicBrainz.api: [as_json(MB_SEARCH)]},
-                          {"COVER_CONTACT": "https://example.org/wormhole"})
+                          {"COVER_CONTACT": "https://example.org/musicamea"})
         src.search("x", "")
         self.assertTrue(self.web.requests[0][1]["User-Agent"].endswith(
-            "( https://example.org/wormhole )"))
+            "( https://example.org/musicamea )"))
 
     def test_busy_is_retried(self):
         src = self.source({MusicBrainz.api: [(503, b"busy"), as_json(MB_SEARCH)]})
@@ -221,7 +221,7 @@ class HelpersTest(unittest.TestCase):
         self.assertIsNone(image_kind(b""))
 
     def test_configured_order_and_unknown_names(self):
-        with self.assertLogs("wormhole.covers", "WARNING"):
+        with self.assertLogs("musicamea.covers", "WARNING"):
             found = covers.configured({"COVER_SOURCES": "itunes, nope ,musicbrainz"})
         self.assertEqual(list(found), ["itunes", "musicbrainz"])
         self.assertEqual(list(covers.configured({})), list(covers.SOURCES))

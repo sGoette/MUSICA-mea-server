@@ -36,20 +36,20 @@ the feed into OwnTone → selected HomePods. The web UI shows the renderer's sta
 Same steps on the command line:
 
 ```bash
-bin/wormhole owntone outputs                         # HomePods should be listed
-bin/wormhole owntone select Kitchen --volume 25      # one HomePod
+bin/musicamea owntone outputs                         # HomePods should be listed
+bin/musicamea owntone select Kitchen --volume 25      # one HomePod
 make feed                                            # terminal 2: 440 Hz tone into the pipe
-bin/wormhole owntone status
-bin/wormhole owntone select Kitchen Bedroom          # two HomePods as a group
+bin/musicamea owntone status
+bin/musicamea owntone select Kitchen Bedroom          # two HomePods as a group
 make feed INPUT=http://localhost:8765/live/tone/stream.mp3   # fake turntable -> pipe
-bin/wormhole owntone stop
+bin/musicamea owntone stop
 ```
 
 - `pipe_autostart` is on: OwnTone starts playing as soon as `feed` writes into the pipe.
 - A local file test (STRATEGY.md Phase 3, first bullet): use the OwnTone web UI and play a
   file from `tools/media/`.
 - If a speaker shows "needs PIN/password", it displays a PIN on selection:
-  `bin/wormhole owntone pin <name> <pin>`.
+  `bin/musicamea owntone pin <name> <pin>`.
 - Log: `.local/owntone/var/owntone.log`. Copy exact errors into `RESULTS.md`.
 - macOS may ask to allow incoming connections for `owntone`: allow it (AirPlay 2 speakers
   connect back to it).

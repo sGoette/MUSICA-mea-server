@@ -1,12 +1,12 @@
-"""The committed frontend build (src/wormhole/frontend/) matches its sources (ui/)."""
+"""The committed frontend build (src/musicamea/frontend/) matches its sources (ui/)."""
 
 import hashlib
 import json
 import unittest
 from pathlib import Path
 
-from wormhole import web
-from wormhole.config import ROOT
+from musicamea import web
+from musicamea.config import ROOT
 
 UI = ROOT / "ui"
 # Same list and hashing as ui/fingerprint.ts.
@@ -38,7 +38,7 @@ class BuildTest(unittest.TestCase):
         stamp = json.loads((web.FRONTEND / "build.json").read_text())
         self.assertEqual(stamp["source"], fingerprint(UI),
                          "ui/ changed since the last build: run `make ui` and commit "
-                         "src/wormhole/frontend/")
+                         "src/musicamea/frontend/")
 
     def test_build_has_page_and_assets(self):
         page = (web.FRONTEND / "index.html").read_text()

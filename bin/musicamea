@@ -1,0 +1,16 @@
+#!/bin/sh
+# Launcher that works identically on the Mac and on the server (POSIX sh, no install step).
+# Config: $MUSICAMEA_ENV if set, else /etc/musicamea/musicamea.env (server), else config/local.env.
+set -e
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+if [ -z "$MUSICAMEA_ENV" ]; then
+    if [ -f /etc/musicamea/musicamea.env ]; then
+        MUSICAMEA_ENV=/etc/musicamea/musicamea.env
+    else
+        MUSICAMEA_ENV="$ROOT/config/local.env"
+    fi
+fi
+export MUSICAMEA_ENV
+PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+exec "${MUSICAMEA_PYTHON:-python3}" -m musicamea "$@"

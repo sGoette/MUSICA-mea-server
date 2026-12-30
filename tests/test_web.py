@@ -16,9 +16,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from test_owntone import FakeOwnTone
-from wormhole import config, covers, feed, web
-from wormhole.pipemeta import MetadataPipe
-from wormhole.config import ROOT
+from musicamea import config, covers, feed, web
+from musicamea.pipemeta import MetadataPipe
+from musicamea.config import ROOT
 
 UI_SRC = ROOT / "ui" / "src"  # the frontend sources (React + TypeScript)
 
@@ -698,5 +698,5 @@ class ExtraPortTest(unittest.TestCase):
     def test_busy_port_is_not_fatal(self):
         busy = ThreadingHTTPServer(("", 0), self.Hello)
         self.addCleanup(busy.server_close)
-        with self.assertLogs("wormhole.web", "WARNING"):
+        with self.assertLogs("musicamea.web", "WARNING"):
             self.assertIsNone(web.listen_extra(busy.server_port, self.Hello))

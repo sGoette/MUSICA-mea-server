@@ -1,7 +1,7 @@
 """Render OwnTone's config from config/owntone.conf.in for the Mac or the server.
 
 One template for both places; only paths, the user and the name differ. Pipe format and the
-API port come from the wormhole env file, so OwnTone and `wormhole feed` always agree.
+API port come from the musicamea env file, so OwnTone and `musicamea feed` always agree.
 """
 
 import re

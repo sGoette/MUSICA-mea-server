@@ -4,7 +4,7 @@ import sys
 import time
 import unittest
 
-from wormhole.zeroconf import Announcer, instance_name, publish_command
+from musicamea.zeroconf import Announcer, instance_name, publish_command
 
 TYPE = "_musicamea._tcp"
 
@@ -68,7 +68,7 @@ class AnnouncerTest(unittest.TestCase):
 
     def test_restarts_when_the_tool_exits(self):
         a = self.announcer("print('no daemon')")
-        with self.assertLogs("wormhole.zeroconf", "WARNING") as logs:
+        with self.assertLogs("musicamea.zeroconf", "WARNING") as logs:
             a.start("Kitchen")
             self.wait_for(lambda: len(logs.output) >= 2)
             a.stop()
@@ -76,7 +76,7 @@ class AnnouncerTest(unittest.TestCase):
 
     def test_missing_tool_is_not_fatal(self):
         a = Announcer(TYPE, 8766, "abc", command=lambda *_args: None)
-        with self.assertLogs("wormhole.zeroconf", "WARNING"):
+        with self.assertLogs("musicamea.zeroconf", "WARNING"):
             a.start("Kitchen")
         a.stop()
 

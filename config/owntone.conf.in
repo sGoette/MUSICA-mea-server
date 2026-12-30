@@ -1,4 +1,4 @@
-# OwnTone config for wormhole. Rendered by `wormhole owntone-config` (src/wormhole/owntoneconf.py)
+# OwnTone config for musicamea. Rendered by `musicamea owntone-config` (src/musicamea/owntoneconf.py)
 # for the Mac (tools/owntone-mac/run.sh) and the server (server/install.sh).
 # Edit this template, not a generated file. Every key was checked against OwnTone 29.4
 # src/conffile.c; OwnTone's defaults are left out (except where a comment says why).
@@ -31,19 +31,19 @@ library {
 	# OwnTone's defaults plus .md (tools/media/README.md is not audio).
 	filetypes_ignore = { ".db", ".ini", ".db-journal", ".pdf", ".metadata", ".md" }
 
-	# On, although wormhole starts the pipe itself (play_pipe, just before the first audio, so
-	# OwnTone finds it "already playing" and keeps wormhole's "now playing" info). OwnTone 29.4
+	# On, although musicamea starts the pipe itself (play_pipe, just before the first audio, so
+	# OwnTone finds it "already playing" and keeps musicamea's "now playing" info). OwnTone 29.4
 	# only reads the pipe's .metadata FIFO (the record chosen in the web UI, mid-stream) with
 	# autostart on: its read event lives in the autostart watcher (inputs/pipe.c,
 	# evbase_pipe; RESULTS.md 2026-11-27). The watcher also keeps the pipe open, so a pause
 	# stays paused instead of the feed restarting.
 	pipe_autostart = true
-	# Must match what `wormhole feed` writes (PIPE_SAMPLE_RATE / PIPE_BITS in the env file).
+	# Must match what `musicamea feed` writes (PIPE_SAMPLE_RATE / PIPE_BITS in the env file).
 	# OwnTone accepts 44100, 48000, 88200, 96000 and 16 or 32 bits; always 2 channels.
 	pipe_sample_rate = @PIPE_SAMPLE_RATE@
 	pipe_bits_per_sample = @PIPE_BITS@
 
-	# Per-track artwork. wormhole sets the pipe's "now playing" image on its queue item
+	# Per-track artwork. musicamea sets the pipe's "now playing" image on its queue item
 	# (artwork_url = file:..., NOW_PLAYING_ARTWORK). OwnTone 29.4 src/artwork.c only looks at
 	# a track's own artwork when this is on; otherwise it tries the album, and the pipe has none.
 	artwork_individual = true

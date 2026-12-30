@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from wormhole.settings import Settings, clean_renderer_name
+from musicamea.settings import Settings, clean_renderer_name
 
 
 class SettingsTest(unittest.TestCase):

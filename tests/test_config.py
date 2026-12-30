@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from wormhole import config
+from musicamea import config
 
 
 class ConfigTest(unittest.TestCase):
@@ -38,13 +38,13 @@ class ConfigTest(unittest.TestCase):
 
     def test_shipped_env_files_parse(self):
         root = Path(__file__).resolve().parents[1]
-        for name in ("config/local.env", "server/wormhole.env.example"):
+        for name in ("config/local.env", "server/musicamea.env.example"):
             self.assertIn("WEB_PORT", config.parse_env_file(root / name), name)
 
     def test_mac_and_server_configs_have_the_same_keys(self):
         root = Path(__file__).resolve().parents[1]
         mac = set(config.parse_env_file(root / "config/local.env"))
-        server = set(config.parse_env_file(root / "server/wormhole.env.example"))
+        server = set(config.parse_env_file(root / "server/musicamea.env.example"))
         mac_only = {"STREAM_PORT"}  # fake turntable, Mac only
         self.assertEqual(mac - mac_only, server)
 

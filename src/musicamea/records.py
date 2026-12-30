@@ -1,6 +1,6 @@
 """Record library: the user's albums with their covers, in RECORDS_DIR (SQLite + covers/).
 
-RECORDS_DIR lies outside the checkout (server: /var/lib/wormhole/records), so reinstalling or
+RECORDS_DIR lies outside the checkout (server: /var/lib/musicamea/records), so reinstalling or
 updating the app never touches it. Covers are files, not database blobs: OwnTone reads them
 by path for the "now playing" artwork, and a backup is a plain copy of the folder.
 """

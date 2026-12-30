@@ -26,7 +26,7 @@ fi
 [ -p "$PIPE" ] || mkfifo "$PIPE"
 
 # Same template as the server (config/owntone.conf.in); tools/media added for local tests.
-WORMHOLE_ENV=config/local.env bin/wormhole owntone-config --user "$(id -un)" \
+MUSICAMEA_ENV=config/local.env bin/musicamea owntone-config --user "$(id -un)" \
     --data-dir "$DATA" --logfile "$DATA/owntone.log" --dir "$ROOT/tools/media" -o "$CONF"
 
 echo "config:  $CONF"

@@ -1,7 +1,7 @@
 """Update the running checkout from GitHub: check, fast-forward, roll back.
 
-The server runs wormhole from a git clone (server/install.sh). The web UI calls this module;
-after an update or rollback wormhole re-executes itself to load the new code.
+The server runs musicamea from a git clone (server/install.sh). The web UI calls this module;
+after an update or rollback musicamea re-executes itself to load the new code.
 
 Safety rules: only fast-forwards (never discards commits), refuse with local changes or local
 commits (e.g. a development checkout on the Mac), and remember the previous commit so one
@@ -20,7 +20,7 @@ log = logging.getLogger(__name__)
 # Files whose changes need `sudo server/install.sh` (root) to take effect. The setup guide
 # lives in server/ too, but changing it needs no re-run (git pathspec exclusion).
 NEEDS_INSTALL = ["server/", "config/owntone.conf.in", ":(exclude)server/README.md"]
-STATE_FILE = "wormhole-previous-commit"  # inside .git, so it never shows as a local change
+STATE_FILE = "musicamea-previous-commit"  # inside .git, so it never shows as a local change
 
 
 class UpdateError(Exception):

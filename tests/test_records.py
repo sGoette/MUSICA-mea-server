@@ -5,8 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from wormhole.covers import COVER_BYTES_MAX
-from wormhole.records import Records
+from musicamea.covers import COVER_BYTES_MAX
+from musicamea.records import Records
 
 JPEG = b"\xff\xd8\xff\xe0" + b"j" * 1000
 PNG = b"\x89PNG\r\n\x1a\n" + b"p" * 1000
@@ -122,7 +122,7 @@ class RecordsTest(unittest.TestCase):
             raise OSError("ffmpeg not found")
         lib = Records(self.root, fit=broken)
         r = lib.add("Blue Train", cover=JPEG)
-        with self.assertLogs("wormhole.records", "WARNING"):
+        with self.assertLogs("musicamea.records", "WARNING"):
             self.assertEqual(lib.airplay_cover(r), lib.cover_path(r))
         self.assertEqual(list((self.root / "airplay").iterdir()), [])  # no leftovers
         self.assertIsNone(lib.airplay_cover(lib.add("No cover")))

@@ -1,8 +1,9 @@
 # MUSICA mea server — project guide for Claude
 
 Part of the MUSICA mea iOS app (`git/records`). Everything a user sees says "MUSICA mea";
-`wormhole` stays the technical name (package, command, service, user, paths, env files, GitHub
-repository), because installed servers update through it.
+`musicamea` is the technical name (package, command, service, user, paths, env files); the GitHub
+repository is `MUSICA-mea-server`. Until 2026-12 both were `wormhole`: that name remains only in
+the move of installed servers (see the table) and in the seed of the renderer's UDN.
 
 Turntable → UPnP renderer → PCM pipe → OwnTone → HomePods, controlled from a web UI.
 Runs on the Mac for development and on a headless Debian 13 VM (TrueNAS CORE) as the server.
@@ -30,34 +31,36 @@ working on it. Test outcomes go in [../RESULTS.md](../RESULTS.md).
 
 | Path | Runs on | Put here |
 |---|---|---|
-| `src/wormhole/` | Mac + server | All code that runs on the server. |
-| `src/wormhole/__main__.py` | Mac + server | CLI: one subcommand per feature (`web`, `feed`, `owntone`, `update`, …). |
-| `src/wormhole/covers.py` | Mac + server | Album search + cover download, interchangeable sources (`COVER_SOURCES`: MusicBrainz/Cover Art Archive, iTunes); a new source = one class in `SOURCES`. |
-| `src/wormhole/config.py` | Mac + server | `KEY=VALUE` env loader; env vars override; relative paths → repo root. |
-| `src/wormhole/feed.py` | Mac + server | Input → ffmpeg → relay into OwnTone's pipe; starts OwnTone on first audio; input format (codec, lossless) from ffmpeg's log; `FeedControl` (shared by web UI and renderer). |
-| `src/wormhole/httpserver.py` | Mac + server | Small HTTP server: `Router` (`PUT /api/outputs/{id}`), `StaticFiles` (ETag, no path escape), JSON errors. |
-| `src/wormhole/owntone.py` | Mac + server | OwnTone JSON API client; `wormhole owntone outputs/select/status/…`. |
-| `src/wormhole/owntoneconf.py` | Mac + server | Renders `config/owntone.conf.in` (`wormhole owntone-config`). |
-| `src/wormhole/pipemeta.py` | Mac + server | Mid-stream "now playing" through OwnTone's `<pipe>.metadata` FIFO (Shairport XML items; needs `pipe_autostart = true`). Title and artist only: covers go by path via the JSON API (piped pictures crashed OwnTone). |
-| `src/wormhole/records.py` | Mac + server | Record library in `RECORDS_DIR` (outside the checkout): SQLite `records.db` + `covers/` + `airplay/` (600 px copies for OwnTone, made with ffmpeg: it re-encodes bigger ones badly). |
-| `src/wormhole/renderer.py` | Mac + server | Own UPnP MediaRenderer (SSDP, AVTransport, RC, CM, GENA); Play → shared feed; live rename (new UDN). |
-| `src/wormhole/settings.py` | Mac + server | Settings changed in the web UI (renderer name, hidden speakers), JSON in `SETTINGS_FILE`; wins over the env file. |
-| `src/wormhole/update.py` | Mac + server | git-based updates: check / fast-forward / rollback (`wormhole update`, web UI). |
-| `src/wormhole/web.py` | Mac + server | `wormhole web`: the JSON API (`routes()`), serves `frontend/`; starts/renames the renderer; re-execs itself after updates. |
-| `src/wormhole/zeroconf.py` | Mac + server | Announces the web API via zeroconf (`ZEROCONF_TYPE`, `_musicamea._tcp`) for the iOS app: keeps `avahi-publish` (server) or `dns-sd` (Mac) running, named like the renderer. |
+| `src/musicamea/` | Mac + server | All code that runs on the server. |
+| `src/musicamea/__main__.py` | Mac + server | CLI: one subcommand per feature (`web`, `feed`, `owntone`, `update`, …). |
+| `src/musicamea/covers.py` | Mac + server | Album search + cover download, interchangeable sources (`COVER_SOURCES`: MusicBrainz/Cover Art Archive, iTunes); a new source = one class in `SOURCES`. |
+| `src/musicamea/config.py` | Mac + server | `KEY=VALUE` env loader; env vars override; relative paths → repo root. |
+| `src/musicamea/feed.py` | Mac + server | Input → ffmpeg → relay into OwnTone's pipe; starts OwnTone on first audio; input format (codec, lossless) from ffmpeg's log; `FeedControl` (shared by web UI and renderer). |
+| `src/musicamea/httpserver.py` | Mac + server | Small HTTP server: `Router` (`PUT /api/outputs/{id}`), `StaticFiles` (ETag, no path escape), JSON errors. |
+| `src/musicamea/owntone.py` | Mac + server | OwnTone JSON API client; `musicamea owntone outputs/select/status/…`. |
+| `src/musicamea/owntoneconf.py` | Mac + server | Renders `config/owntone.conf.in` (`musicamea owntone-config`). |
+| `src/musicamea/pipemeta.py` | Mac + server | Mid-stream "now playing" through OwnTone's `<pipe>.metadata` FIFO (Shairport XML items; needs `pipe_autostart = true`). Title and artist only: covers go by path via the JSON API (piped pictures crashed OwnTone). |
+| `src/musicamea/records.py` | Mac + server | Record library in `RECORDS_DIR` (outside the checkout): SQLite `records.db` + `covers/` + `airplay/` (600 px copies for OwnTone, made with ffmpeg: it re-encodes bigger ones badly). |
+| `src/musicamea/renderer.py` | Mac + server | Own UPnP MediaRenderer (SSDP, AVTransport, RC, CM, GENA); Play → shared feed; live rename (new UDN). |
+| `src/musicamea/settings.py` | Mac + server | Settings changed in the web UI (renderer name, hidden speakers), JSON in `SETTINGS_FILE`; wins over the env file. |
+| `src/musicamea/update.py` | Mac + server | git-based updates: check / fast-forward / rollback (`musicamea update`, web UI). |
+| `src/musicamea/web.py` | Mac + server | `musicamea web`: the JSON API (`routes()`), serves `frontend/`; starts/renames the renderer; re-execs itself after updates. |
+| `src/musicamea/zeroconf.py` | Mac + server | Announces the web API via zeroconf (`ZEROCONF_TYPE`, `_musicamea._tcp`) for the iOS app: keeps `avahi-publish` (server) or `dns-sd` (Mac) running, named like the renderer. |
 | `ui/` | Mac | Web UI sources (React + TypeScript, Vite): `index.html`, `src/` (`main.tsx`, `App.tsx` with the tabs, `api.ts` (`call`, `get`), `types.ts` (API shapes), `hooks.ts` (polling, volume sliders), `app-context.ts` (`refresh`, `flash`), `style.css`, `components/` one per part: `Player`, `Speakers`, `Records`, `RecordDialogs`, `Settings`, `Software`, `controls`, `icons`), `public/` (copied as is: `manifest.webmanifest`, `favicon.ico`, `icons/` with the master `musicamea.svg` (the iOS app's icon) and the files rendered from them: favicons, Home Screen, renderer icons, `now-playing.jpg`), `fingerprint.ts`. `node_modules/` git-ignored. |
-| `src/wormhole/frontend/` | browser | The built UI (`make ui`), committed and served as it is: `index.html`, `assets/app.js`, `assets/app.css`, the files from `ui/public/`, `build.json` (source fingerprint). Never edit by hand. |
-| `bin/wormhole` | Mac + server | POSIX sh launcher; sets `PYTHONPATH`; config `$WORMHOLE_ENV` → `/etc/wormhole/wormhole.env` → `config/local.env`. |
+| `src/musicamea/frontend/` | browser | The built UI (`make ui`), committed and served as it is: `index.html`, `assets/app.js`, `assets/app.css`, the files from `ui/public/`, `build.json` (source fingerprint). Never edit by hand. |
+| `bin/musicamea` | Mac + server | POSIX sh launcher; sets `PYTHONPATH`; config `$MUSICAMEA_ENV` → `/etc/musicamea/musicamea.env` → `config/local.env`. |
+| `bin/wormhole`, `src/wormhole/` | server | Old names, only hand over to `musicamea`: a server updated in the web UI runs through them until `install.sh` is re-run. Removal: `BACKLOG.md`. |
 | `config/local.env` | Mac | Mac settings. |
 | `config/owntone.conf.in` | both | OwnTone config template (HomePod User-Agent fix, pipe settings, local audio off). |
 | `server/install.sh` | server | Root, re-runnable: apt + OwnTone .deb (pinned), users, pipe, configs, systemd. |
-| `server/wormhole.service` | server | systemd unit (`@REPO@` filled in by install.sh). |
-| `server/wormhole.env.example` | server | Settings; copied once to `/etc/wormhole/wormhole.env`. Same keys as `config/local.env`. |
+| `server/migrate-wormhole.sh` | server | Run by `install.sh`: one-time move of a server installed under the old name `wormhole` (user, data, env file, checkout, git remote). |
+| `server/musicamea.service` | server | systemd unit (`@REPO@` filled in by install.sh). |
+| `server/musicamea.env.example` | server | Settings; copied once to `/etc/musicamea/musicamea.env`. Same keys as `config/local.env`. |
 | `server/README.md` | — | VM setup guide, update steps, OwnTone notes. |
 | `tools/` | Mac | Test stand-ins. Never on the server. Usage in `tools/README.md`. |
 | `tools/fake_turntable/` | Mac | T2 W stand-in: `fake_turntable.py` (live MP3/FLAC stream + UPnP control) + `frontend/` (its web UI). |
 | `tools/media/` | Mac | Test audio for the fake turntable (audio files git-ignored). |
-| `tools/dev.sh` | Mac | `make dev`: local OwnTone in the background + `wormhole web`; Ctrl+C stops both. |
+| `tools/dev.sh` | Mac | `make dev`: local OwnTone in the background + `musicamea web`; Ctrl+C stops both. |
 | `tools/make_icons.py` | Mac | Renders all icons and the AirPlay artwork from the SVG master in `ui/public/icons/` with `sips` (re-run after changing the master, then `make ui`). |
 | `tools/owntone-mac/` | Mac | Build (`build.sh`) and `run.sh` for OwnTone 29.4 on the Mac. |
 | `.local/` | Mac | Git-ignored build output + runtime data (`.local/owntone/`: binary, db, log, pipe). |
@@ -67,13 +70,13 @@ working on it. Test outcomes go in [../RESULTS.md](../RESULTS.md).
 | `results/` | Mac | Raw logs referenced from `RESULTS.md` (git-ignored). |
 | `.claude/` | — | `CLAUDE.md` (this file, auto-loaded), `STRATEGY.md`; `settings.local.json` git-ignored. |
 
-On the server: code in `/opt/wormhole` (git clone owned by user `wormhole`), settings in
-`/etc/wormhole/wormhole.env`, OwnTone config `/etc/owntone.conf` (rendered), pipe
-`/var/lib/wormhole/library/turntable` (+ `turntable.metadata`), record library
-`/var/lib/wormhole/records`, services `owntone` + `wormhole` (systemd).
+On the server: code in `/opt/musicamea` (git clone owned by user `musicamea`), settings in
+`/etc/musicamea/musicamea.env`, OwnTone config `/etc/owntone.conf` (rendered), pipe
+`/var/lib/musicamea/library/turntable` (+ `turntable.metadata`), record library
+`/var/lib/musicamea/records`, services `owntone` + `musicamea` (systemd).
 Changes under `server/` or to `config/owntone.conf.in` need `install.sh` re-run by the user;
 the update panel detects and says so. A re-run adds keys that are new in
-`server/wormhole.env.example` to `/etc/wormhole/wormhole.env` (existing values stay).
+`server/musicamea.env.example` to `/etc/musicamea/musicamea.env` (existing values stay).
 
 When adding a directory or a new kind of file, update this table and the README layout table.
 
@@ -84,9 +87,9 @@ When adding a directory or a new kind of file, update this table and the README 
   `match`, no `X | Y` type unions at runtime.
 - Type hints on function signatures, using `typing` (`Dict`, `Optional`, `List`) for 3.9.
 - No hard-coded hosts, ports, paths or device names: read them from `config.load()`; add new
-  keys to **both** `config/local.env` and `server/wormhole.env.example` (a test checks this).
+  keys to **both** `config/local.env` and `server/musicamea.env.example` (a test checks this).
   Settings are `UPPER_SNAKE`.
-- Small modules with one job; a module per feature under `src/wormhole/`, wired up as a CLI
+- Small modules with one job; a module per feature under `src/musicamea/`, wired up as a CLI
   subcommand in `__main__.py`. Commands return an exit code (`int`).
 - Logging via `logging`, level from `LOG_LEVEL`; `print` only for CLI output meant for the user.
 - Long-running services must handle SIGTERM/Ctrl+C cleanly (stop playback, close pipes).
@@ -99,7 +102,7 @@ When adding a directory or a new kind of file, update this table and the README 
 
 ### Frontend (`ui/`)
 - React + TypeScript (strict), built with Vite on the Mac: `make ui` writes
-  `src/wormhole/frontend/`, which is committed with the sources (the server has no Node and no
+  `src/musicamea/frontend/`, which is committed with the sources (the server has no Node and no
   internet guarantee; it serves the build as it is, offline on the LAN). A test fails when
   `ui/` changed without a rebuild (`build.json` fingerprint). No CDN; npm packages only with
   the user's agreement, versions pinned (`--save-exact`, `package-lock.json`).
@@ -131,7 +134,7 @@ When adding a directory or a new kind of file, update this table and the README 
 - `server/install.sh` targets Debian 13 (GNU userland) and must stay re-runnable.
 
 ### Tests
-- `unittest`, run with `make test`. Every new module in `src/wormhole/` gets a test file.
+- `unittest`, run with `make test`. Every new module in `src/musicamea/` gets a test file.
 - Tests must not need the network, ffmpeg or real devices (local git repos are fine);
   hardware checks are manual and go in `RESULTS.md`.
 
@@ -148,8 +151,8 @@ make test | make run ARGS="info"
 make turntable [TT_ARGS="--list"] | make web | make feed INPUT=…
 make owntone-build | make owntone-run | make dev   # dev = OwnTone + web together
 make ui | make ui-dev   # build the web UI (commit the result) | live reload on :5173
-bin/wormhole owntone outputs | select NAME... [--volume N] | status | stop | pin NAME PIN
-bin/wormhole update check | apply | rollback
-bin/wormhole records list | search ALBUM [--artist A] [--source itunes]
-bin/wormhole owntone-config --user U --data-dir D --logfile L [--dir EXTRA] [-o FILE]
+bin/musicamea owntone outputs | select NAME... [--volume N] | status | stop | pin NAME PIN
+bin/musicamea update check | apply | rollback
+bin/musicamea records list | search ALBUM [--artist A] [--source itunes]
+bin/musicamea owntone-config --user U --data-dir D --logfile L [--dir EXTRA] [-o FILE]
 ```

@@ -2,7 +2,7 @@
 
 The system's mDNS daemon does the work: `avahi-publish` (Debian, package avahi-utils) or
 `dns-sd` (macOS). Both announce for as long as they run, so one child process is kept running
-while wormhole does. A responder of our own would compete with that daemon for port 5353.
+while musicamea does. A responder of our own would compete with that daemon for port 5353.
 
 TXT records, as the iOS app reads them: `id`, a stable identifier (the app recognises its server
 by it after a rename or a new address), and `api`, the API version.
